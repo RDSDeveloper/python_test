@@ -6,14 +6,14 @@ A complete, production-ready ETL pipeline that extracts financial transaction da
 
 ## 🎯 Requirements Fulfilled
 
-- ✅ **Connect to Amazon SP-API** and retrieve Transactions Report
-- ✅ **Handle API errors** (expired token, throttling, empty response)
-- ✅ **Store data in PostgreSQL** with real database persistence
-- ✅ **Generate summary reports** (totals by SKU)
-- ✅ **Data quality validation** (missing or duplicate data)
-- ✅ **Professional code delivery** with comprehensive testing
+- **Connect to Amazon SP-API** and retrieve Transactions Report
+- **Handle API errors** (expired token, throttling, empty response)
+- **Store data in PostgreSQL** with real database persistence
+- **Generate summary reports** (totals by SKU)
+- **Data quality validation** (missing or duplicate data)
+- **Professional code delivery** with comprehensive testing
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -148,7 +148,7 @@ python -m unittest tests.test_database -v
 python -m unittest tests.test_database.TestPostgresManager.test_real_data_persistence_demo -v
 ```
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 
@@ -215,7 +215,7 @@ docker compose exec postgres psql -U postgres -d sp_api_etl
 docker compose down
 ```
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 ├── src/                    # Source code
@@ -248,7 +248,7 @@ docker compose down
 └── README.md             # This documentation
 ```
 
-## 🔍 Verification Checklist
+## Verification Checklist
 
 ### Before Running Tests
 

@@ -236,6 +236,3 @@ class TestETLIntegration(unittest.TestCase):
                 marketplace_id='TEST-MARKET'
             )
 
-
-if __name__ == '__main__':
-    unittest.main()

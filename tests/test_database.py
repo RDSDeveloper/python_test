@@ -316,5 +316,3 @@ class TestPostgresManager(unittest.TestCase):
         # IMPORTANT: We do NOT clean up this data so you can verify manually
 
 
-if __name__ == '__main__':
-    unittest.main()

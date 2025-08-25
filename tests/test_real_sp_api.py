@@ -37,7 +37,7 @@ class TestRealSPAPIConnection(unittest.TestCase):
         except ValueError as e:
             print(f"EXPECTED ERROR: {e}")
             self.assertIn("Missing required SP-API environment variables", str(e))
-            print("✅ CORRECT: Client properly validates required credentials")
+            print("CORRECT: Client properly validates required credentials")
             
         except Exception as e:
             print(f"UNEXPECTED ERROR: {e}")
@@ -62,13 +62,13 @@ class TestRealSPAPIConnection(unittest.TestCase):
             print(f"Response Headers: {dict(response.headers)}")
             
             if response.status_code == 401:
-                print("✅ EXPECTED: Endpoint requires authentication")
+                print("EXPECTED: Endpoint requires authentication")
                 self.assertEqual(response.status_code, 401)
             elif response.status_code == 403:
-                print("✅ EXPECTED: Endpoint requires proper authorization")
+                print("EXPECTED: Endpoint requires proper authorization")
                 self.assertEqual(response.status_code, 403)
             elif response.status_code == 200:
-                print("❌ UNEXPECTED: Endpoint accessible without credentials!")
+                print("UNEXPECTED: Endpoint accessible without credentials!")
                 self.fail("Endpoint should not be accessible without credentials")
             else:
                 print(f"INFO: Endpoint returned status {response.status_code}")
@@ -76,7 +76,7 @@ class TestRealSPAPIConnection(unittest.TestCase):
                 
         except requests.exceptions.RequestException as e:
             print(f"NETWORK ERROR: {e}")
-            print("✅ EXPECTED: Network-level protection in place")
+            print("EXPECTED: Network-level protection in place")
             
         except Exception as e:
             print(f"UNEXPECTED ERROR: {e}")
@@ -93,17 +93,17 @@ class TestRealSPAPIConnection(unittest.TestCase):
         
         try:
             client = SPAPIClient()
-            print("✅ Client initialized with dummy credentials")
+            print("Client initialized with dummy credentials")
             
             # Test LWA token retrieval
             print("Testing LWA token retrieval...")
             try:
                 token = client.get_access_token()
-                print(f"❌ UNEXPECTED: Got token: {token[:20]}...")
+                print(f"UNEXPECTED: Got token: {token[:20]}...")
                 self.fail("Should not get valid token with dummy credentials")
                 
             except Exception as e:
-                print(f"✅ EXPECTED ERROR in LWA: {e}")
+                print(f"EXPECTED ERROR in LWA: {e}")
                 
         except Exception as e:
             print(f"ERROR initializing client: {e}")
@@ -136,13 +136,13 @@ class TestRealSPAPIConnection(unittest.TestCase):
                     posted_after='2024-01-01T00:00:00Z',
                     posted_before='2024-01-31T23:59:59Z'
                 )
-                print(f"❌ UNEXPECTED: Got response: {response}")
+                print(f"UNEXPECTED: Got response: {response}")
                 
             except Exception as e:
-                print(f"✅ EXPECTED ERROR: {e}")
+                print(f"EXPECTED ERROR: {e}")
                 # Verify it's an authentication error, not a structural error
                 if "Failed to get access token" in str(e):
-                    print("✅ CORRECT: Authentication failed as expected, but endpoint structure is valid")
+                    print("CORRECT: Authentication failed as expected, but endpoint structure is valid")
                 else:
                     print(f"INFO: Different error type: {e}")
                     
@@ -181,12 +181,12 @@ class TestRealSPAPIConnection(unittest.TestCase):
             request_id_header = response.headers.get('x-amzn-RequestId')
             
             if rate_limit_header:
-                print(f"✅ RATE LIMIT HEADER: {rate_limit_header}")
+                print(f"RATE LIMIT HEADER: {rate_limit_header}")
             else:
                 print("INFO: No rate limit header in response")
                 
             if request_id_header:
-                print(f"✅ REQUEST ID HEADER: {request_id_header}")
+                print(f"REQUEST ID HEADER: {request_id_header}")
             else:
                 print("INFO: No request ID header in response")
                 
@@ -197,12 +197,3 @@ class TestRealSPAPIConnection(unittest.TestCase):
         except Exception as e:
             print(f"ERROR: {e}")
 
-
-if __name__ == '__main__':
-    print("🚀 REAL SP-API CONNECTION TEST")
-    print("=" * 50)
-    print("This test will attempt real connections to Amazon SP-API")
-    print("to verify if credentials are actually required.")
-    print("=" * 50)
-    
-    unittest.main(verbosity=2)

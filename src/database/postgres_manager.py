@@ -7,8 +7,7 @@ for storing and querying transaction data.
 
 import os
 import psycopg2
-from typing import Dict, List, Optional, Any
-from decimal import Decimal
+from typing import Dict, List, Any
 
 
 class PostgresManager:
@@ -43,7 +42,7 @@ class PostgresManager:
             )
             self.create_tables()
         except Exception as e:
-            print(f"⚠️ Database connection failed: {e}")
+            print(f"Database connection failed: {e}")
             raise
     
     def create_tables(self) -> None:

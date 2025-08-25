@@ -6,15 +6,9 @@ This script demonstrates that the ETL pipeline actually saves data to PostgreSQL
 """
 
 import os
-import sys
 from unittest.mock import patch
-
-# Add parent directory to path for imports
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
 from src.etl import DataExtractor, DataTransformer, DataLoader
-from decimal import Decimal
-from datetime import datetime, timezone
+
 
 
 def setup_environment():
@@ -208,9 +202,3 @@ def demo_etl_pipeline():
         return False
 
 
-if __name__ == "__main__":
-    success = demo_etl_pipeline()
-    if success:
-        print("\nCONCLUSION: The ETL system IS saving REAL data to PostgreSQL")
-    else:
-        print("\nCONCLUSION: The ETL system failed to save data")
