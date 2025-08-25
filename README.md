@@ -2,6 +2,8 @@
 
 **Technical Test Solution** - ETL system to connect with Amazon SP-API and process transaction data.
 
+**Repository**: [https://github.com/RDSDeveloper/python_test](https://github.com/RDSDeveloper/python_test)
+
 ## Requirements Fulfilled
 
 - **Connect to Amazon SP-API** and retrieve Transactions Report
