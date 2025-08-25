@@ -132,6 +132,30 @@ class TestSPAPIClient(unittest.TestCase):
             mock_sleep.assert_called_with(2)
             # Verify we got successful result
             self.assertIsNotNone(result)
+    
+    @patch('requests.get')
+    @patch.object(SPAPIClient, 'get_access_token', return_value='test_bearer_token')
+    def test_authorization_bearer_header_sent(self, mock_token, mock_get):
+        """Test that Authorization Bearer header is correctly sent."""
+        mock_response = Mock()
+        mock_response.status_code = 200
+        mock_response.json.return_value = {'payload': {'transactions': []}}
+        mock_get.return_value = mock_response
+        
+        # Call the method
+        self.client.get_transactions('2024-01-01T00:00:00Z', '2024-01-31T23:59:59Z')
+        
+        # Verify Authorization header is sent with Bearer token
+        mock_get.assert_called_once()
+        call_args = mock_get.call_args
+        headers = call_args[1]['headers']
+        
+        # Check Authorization header exists and has correct format
+        self.assertIn('Authorization', headers)
+        self.assertEqual(headers['Authorization'], 'Bearer test_bearer_token')
+        
+        # Verify the token was retrieved
+        mock_token.assert_called_once()
 
 
 if __name__ == '__main__':
