@@ -6,12 +6,9 @@ Tests actual database connections and data persistence.
 
 import unittest
 import os
-import tempfile
-from unittest.mock import patch
 from decimal import Decimal
 from datetime import datetime, timezone
 from src.database import PostgresManager
-from src.models import TransactionData
 
 
 class TestPostgresManager(unittest.TestCase):
@@ -261,6 +258,62 @@ class TestPostgresManager(unittest.TestCase):
             self.assertEqual(result[4].replace(tzinfo=timezone.utc), test_transaction['posted_date'])
             self.assertEqual(result[5], test_transaction['transaction_type'])
             self.assertEqual(result[6], test_transaction['marketplace_id'])
+    
+    def test_real_data_persistence_demo(self):
+        """Test that demonstrates real data persistence without cleanup."""
+        print("\n=== REAL DATA PERSISTENCE DEMONSTRATION ===")
+        
+        # Test data that will be saved and NOT cleaned up
+        test_transaction = {
+            'transaction_id': 'DEMO-PERSISTENCE-001',
+            'sku': 'DEMO-SKU-PERSISTENCE',
+            'amount': Decimal('999.99'),
+            'currency': 'USD',
+            'posted_date': datetime.now(timezone.utc),
+            'transaction_type': 'Demo',
+            'marketplace_id': 'DEMO-MARKET'
+        }
+        
+        print(f"Saving transaction: {test_transaction['transaction_id']}")
+        
+        # Save transaction
+        self.db_manager.save_transaction(test_transaction)
+        
+        # Verify it was actually saved by querying the database
+        with self.db_manager.conn.cursor() as cursor:
+            cursor.execute("""
+                SELECT transaction_id, sku, amount, currency, transaction_type, marketplace_id
+                FROM transactions 
+                WHERE transaction_id = %s
+            """, (test_transaction['transaction_id'],))
+            
+            result = cursor.fetchone()
+            
+            if result:
+                print(f"SUCCESS: DATA ACTUALLY SAVED TO DATABASE:")
+                print(f"   Transaction ID: {result[0]}")
+                print(f"   SKU: {result[1]}")
+                print(f"   Amount: {result[2]}")
+                print(f"   Currency: {result[3]}")
+                print(f"   Type: {result[4]}")
+                print(f"   Market: {result[5]}")
+                
+                # Verify the data matches exactly
+                self.assertEqual(result[0], test_transaction['transaction_id'])
+                self.assertEqual(result[1], test_transaction['sku'])
+                self.assertEqual(result[2], test_transaction['amount'])
+                self.assertEqual(result[3], test_transaction['currency'])
+                self.assertEqual(result[4], test_transaction['transaction_type'])
+                self.assertEqual(result[5], test_transaction['marketplace_id'])
+                
+                print("SUCCESS: VERIFICATION COMPLETE - Data is REALLY in the database")
+            else:
+                print("ERROR: Data was NOT saved to database")
+                self.fail("Data was not persisted to database")
+        
+        print("=== END OF DEMONSTRATION ===\n")
+        
+        # IMPORTANT: We do NOT clean up this data so you can verify manually
 
 
 if __name__ == '__main__':

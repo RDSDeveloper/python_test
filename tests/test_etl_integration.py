@@ -6,7 +6,7 @@ Tests the full ETL process with real database operations.
 
 import unittest
 import os
-from unittest.mock import patch, Mock
+from unittest.mock import patch
 from decimal import Decimal
 from datetime import datetime, timezone
 from src.etl import DataExtractor, DataTransformer, DataLoader
@@ -68,24 +68,24 @@ class TestETLIntegration(unittest.TestCase):
             transformer = DataTransformer()
             loader = DataLoader()
             
-            # Extract data
+            # Extract
             raw_transactions = extractor.extract_transactions(days_back=30)
             self.assertEqual(len(raw_transactions), 2)
             
-            # Transform data
+            # Transform
             transactions = transformer.transform_batch(raw_transactions)
             self.assertEqual(len(transactions), 2)
             self.assertIsInstance(transactions[0], TransactionData)
             
-            # Load data to database
+            # Load
             loaded_count = loader.load_transactions(transactions)
             self.assertEqual(loaded_count, 2)
             
-            # Validate data quality
+            # Validate
             is_valid = loader.validate_data_quality()
             self.assertTrue(is_valid)
             
-            # Generate summary
+            # Generate Summary
             summary = loader.generate_summary_report()
             self.assertGreaterEqual(len(summary), 2)
             
@@ -126,7 +126,7 @@ class TestETLIntegration(unittest.TestCase):
             
         except Exception as e:
             self.skipTest(f"Database connection failed: {e}. Make sure PostgreSQL is running.")
-    
+        
     @patch('src.api.sp_api_client.SPAPIClient.get_transactions')
     def test_etl_with_pagination(self, mock_get_transactions):
         """Test ETL pipeline with pagination handling."""
