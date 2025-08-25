@@ -86,7 +86,10 @@ class SPAPIClient:
         Raises:
             Exception: If API request fails after retries
         """
+        # Exact endpoint from official documentation
         endpoint = "/finances/2024-06-19/transactions"
+        
+        # Build parameters exactly as specified in documentation
         params = {
             "postedAfter": posted_after,
             "postedBefore": posted_before
@@ -103,9 +106,10 @@ class SPAPIClient:
         max_retries = 3
         for attempt in range(max_retries):
             try:
+                # Headers exactly as shown in official documentation
                 headers = {
                     "Authorization": f"Bearer {self.get_access_token()}",
-                    "Content-Type": "application/json"
+                    "accept": "application/json"  # Required header from docs
                 }
                 
                 response = requests.get(
@@ -117,14 +121,20 @@ class SPAPIClient:
                 if response.status_code == 200:
                     return response.json()
                 elif response.status_code == 403:
+                    # Token expired - refresh and retry
                     self.access_token = None
                     continue
                 elif response.status_code == 429:
-                    # Rate limiting: 0.5 requests/second, burst 10
-                    wait_time = max(2, 2 ** attempt)
-                    time.sleep(wait_time)
+                    # Rate limiting: exactly 0.5 requests/second as per documentation
+                    # Wait minimum 2 seconds between requests
+                    time.sleep(2)
                     continue
+                elif response.status_code in [400, 404, 413, 415, 500, 503]:
+                    # Handle other documented error codes
+                    print(f"API error {response.status_code}: {response.text}")
+                    return None
                 else:
+                    print(f"Unexpected status code: {response.status_code}")
                     return None
                     
             except Exception as e:
