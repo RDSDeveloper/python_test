@@ -31,7 +31,7 @@ git clone <repository>
 cd python_test
 
 # Start PostgreSQL
-docker-compose up -d postgres
+docker compose up -d postgres
 
 # Install dependencies
 pip install -r requirements.txt
@@ -39,9 +39,11 @@ pip install -r requirements.txt
 # Run tests
 python -m unittest discover tests -v
 
-# Run demo
+# Run demo (must be executed from root directory)
 python tests/test_etl_demo.py
 ```
+
+**Note**: The demo script must be executed from the root directory (`python_test/`) due to import path requirements.
 
 ## Configuration
 
@@ -75,21 +77,6 @@ python tests/test_etl_demo.py
 ### Real SP-API Connection Test
 ```bash
 python tests/test_real_sp_api.py
-```
-
-## Project Structure
-
-```
-python_test/
-├── src/                    # Source code
-│   ├── api/               # SP-API client
-│   ├── database/          # PostgreSQL manager
-│   ├── etl/               # ETL components
-│   └── models/            # Data models
-├── tests/                  # Test suite
-├── main.py                 # Main ETL script
-├── docker-compose.yml      # PostgreSQL setup
-└── requirements.txt        # Dependencies
 ```
 
 ## Verification
