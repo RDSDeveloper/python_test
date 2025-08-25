@@ -257,7 +257,8 @@ class TestPostgresManager(unittest.TestCase):
             self.assertEqual(result[1], test_transaction['sku'])
             self.assertEqual(result[2], test_transaction['amount'])
             self.assertEqual(result[3], test_transaction['currency'])
-            self.assertEqual(result[4], test_transaction['posted_date'])
+            # Compare dates without timezone info (PostgreSQL stores as UTC)
+            self.assertEqual(result[4].replace(tzinfo=timezone.utc), test_transaction['posted_date'])
             self.assertEqual(result[5], test_transaction['transaction_type'])
             self.assertEqual(result[6], test_transaction['marketplace_id'])
 
