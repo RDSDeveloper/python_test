@@ -117,21 +117,17 @@ class SPAPIClient:
                 if response.status_code == 200:
                     return response.json()
                 elif response.status_code == 403:
-                    print("🔄 Token expired, refreshing...")
                     self.access_token = None
                     continue
                 elif response.status_code == 429:
                     # Rate limiting: 0.5 requests/second, burst 10
                     wait_time = max(2, 2 ** attempt)
-                    print(f"⏳ Rate limited (0.5 req/sec), waiting {wait_time}s...")
                     time.sleep(wait_time)
                     continue
                 else:
-                    print(f"⚠️ API error {response.status_code}: {response.text}")
                     return None
                     
             except Exception as e:
-                print(f"❌ Request failed: {e}")
                 if attempt == max_retries - 1:
                     raise Exception(f"Failed to retrieve transactions after {max_retries} attempts")
                 time.sleep(1)

@@ -45,7 +45,7 @@ class ETLPipeline:
         Returns:
             Dict: Pipeline execution results and summary
         """
-        print("🚀 Starting ETL Pipeline Process")
+        print("Starting ETL Pipeline Process")
         print("=" * 40)
         
         try:
@@ -54,15 +54,15 @@ class ETLPipeline:
                 days_back, marketplace_id, transaction_status
             )
             if not raw_transactions:
-                print("❌ No transactions to process")
+                print("No transactions to process")
                 return {}
             
             # Transform
-            print("🔄 Transforming transactions...")
+            print("Transforming transactions...")
             transactions = self.transformer.transform_batch(raw_transactions)
             
             if not transactions:
-                print("❌ No valid transactions after transformation")
+                print("No valid transactions after transformation")
                 return {}
             
             # Load
@@ -76,11 +76,11 @@ class ETLPipeline:
             
             print("\n" + "=" * 40)
             if is_valid:
-                print("✅ ETL Process Completed Successfully")
+                print("ETL Process Completed Successfully")
             else:
-                print("⚠️ ETL Process Completed with Validation Issues")
+                print("ETL Process Completed with Validation Issues")
             
-            print(f"📈 Processed {loaded_count} transactions")
+            print(f"Processed {loaded_count} transactions")
             
             return {
                 'transactions_processed': loaded_count,
@@ -89,7 +89,7 @@ class ETLPipeline:
             }
             
         except Exception as e:
-            print(f"❌ ETL Pipeline failed: {e}")
+            print(f"ETL Pipeline failed: {e}")
             return {}
         
         finally:
@@ -109,15 +109,15 @@ def main() -> int:
         result = etl.run(days_back=30)  # Last 30 days
         
         if result:
-            print(f"\n🎉 ETL Pipeline completed successfully!")
-            print(f"📊 Processed {result.get('transactions_processed', 0)} transactions")
+            print(f"\nETL Pipeline completed successfully!")
+            print(f"Processed {result.get('transactions_processed', 0)} transactions")
             return 0
         else:
-            print("\n❌ ETL Pipeline failed")
+            print("\nETL Pipeline failed")
             return 1
             
     except Exception as e:
-        print(f"\n❌ ETL Pipeline error: {e}")
+        print(f"\nETL Pipeline error: {e}")
         return 1
 
 

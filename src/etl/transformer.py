@@ -73,7 +73,7 @@ class DataTransformer:
             )
             
         except Exception as e:
-            print(f"❌ Error transforming transaction {raw_transaction.get('transactionId', 'unknown')}: {e}")
+            print(f"Error transforming transaction {raw_transaction.get('transactionId', 'unknown')}: {e}")
             return None
     
     def transform_batch(self, raw_transactions: List[Dict[str, Any]]) -> List[TransactionData]:
@@ -92,5 +92,5 @@ class DataTransformer:
             if result:
                 transformed.append(result)
         
-        print(f"✅ Transformed {len(transformed)} transactions")
+        print(f"Transformed {len(transformed)} transactions")
         return transformed

@@ -1,0 +1,8 @@
+# Amazon SP-API ETL Pipeline Dependencies
+# Core requirements for professional ETL solution
+
+# HTTP client for SP-API communication
+requests==2.31.0
+
+# PostgreSQL database adapter
+psycopg2-binary==2.9.10

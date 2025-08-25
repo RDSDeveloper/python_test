@@ -34,7 +34,7 @@ class DataLoader:
         Returns:
             int: Number of successfully loaded transactions
         """
-        print(f"💾 Loading {len(transactions)} transactions to database...")
+        print(f"Loading {len(transactions)} transactions to database...")
         
         loaded_count = 0
         for transaction in transactions:
@@ -54,10 +54,10 @@ class DataLoader:
                 loaded_count += 1
                 
             except Exception as e:
-                print(f"❌ Error loading transaction {transaction.transaction_id}: {e}")
+                print(f"Error loading transaction {transaction.transaction_id}: {e}")
                 continue
         
-        print(f"✅ Successfully loaded {loaded_count} transactions")
+        print(f"Successfully loaded {loaded_count} transactions")
         return loaded_count
     
     def validate_data_quality(self) -> bool:
@@ -67,24 +67,24 @@ class DataLoader:
         Returns:
             bool: True if data quality is acceptable
         """
-        print("🔍 Validating data quality...")
+        print("Validating data quality...")
         
         duplicates = self.db_manager.get_duplicates()
         missing_data = self.db_manager.get_missing_data()
         
         if duplicates:
-            print(f"⚠️ Found {len(duplicates)} duplicate transaction IDs")
+            print(f"Found {len(duplicates)} duplicate transaction IDs")
             for dup in duplicates:
                 print(f"   {dup['transaction_id']}: {dup['count']} occurrences")
         else:
-            print("✅ No duplicate transaction IDs found")
+            print("No duplicate transaction IDs found")
         
         if missing_data:
-            print(f"⚠️ Found {len(missing_data)} transactions with missing data")
+            print(f"Found {len(missing_data)} transactions with missing data")
             for missing in missing_data:
                 print(f"   {missing['transaction_id']}: missing fields")
         else:
-            print("✅ All transactions have complete data")
+            print("All transactions have complete data")
         
         return len(duplicates) == 0 and len(missing_data) == 0
     
@@ -95,11 +95,11 @@ class DataLoader:
         Returns:
             List[Dict]: Summary data for reporting
         """
-        print("📊 Generating summary report...")
+        print("Generating summary report...")
         
         summary = self.db_manager.generate_summary()
         
-        print("\n📊 SUMMARY BY SKU:")
+        print("\nSUMMARY BY SKU:")
         print("=" * 50)
         print(f"{'SKU':<20} {'Count':<8} {'Total Amount':<15}")
         print("-" * 50)

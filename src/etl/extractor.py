@@ -38,7 +38,7 @@ class DataExtractor:
         Returns:
             List[Dict]: Raw transaction data from API
         """
-        print(f"📥 Extracting transactions from last {days_back} days...")
+        print(f"Extracting transactions from last {days_back} days...")
         
         posted_after = (datetime.now(timezone.utc) - timedelta(days=days_back)).isoformat() + "Z"
         posted_before = datetime.now(timezone.utc).isoformat() + "Z"
@@ -67,11 +67,11 @@ class DataExtractor:
                 if not next_token:
                     break
                 
-                print(f"📄 Fetched page with {len(transactions)} transactions, continuing...")
+                print(f"Fetched page with {len(transactions)} transactions, continuing...")
             
-            print(f"✅ Found {len(all_transactions)} total transactions")
+            print(f"Found {len(all_transactions)} total transactions")
             return all_transactions
             
         except Exception as e:
-            print(f"❌ Error extracting transactions: {e}")
+            print(f"Error extracting transactions: {e}")
             return all_transactions
